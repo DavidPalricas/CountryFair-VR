@@ -77,6 +77,9 @@ public class PlayerScale : MonoBehaviour
    [SerializeField]
    private UnityEvent<AudioManager.GameSoundEffects> _scaleChanged;
 
+   [SerializeField]
+   private UnityEvent <float> _updateScale;
+
    /// <summary>
    /// Whether the player is currently scaled up to giant mode. Toggled by <see cref="ToggleScale"/> to pick the next animation target.
    /// </summary>
@@ -125,6 +128,7 @@ public class PlayerScale : MonoBehaviour
            || !Utils.RequireAssigned(_headTransform, nameof(_headTransform), this)
            || !Utils.RequireAssigned(_toNormalIcon, nameof(_toNormalIcon), this)
            || !Utils.RequireAssigned(_toGiantIcon, nameof(_toGiantIcon), this)
+           || !Utils.RequireAssigned(_scaleButtonImage, nameof(_scaleButtonImage), this)
            )
        {
            return;
@@ -165,6 +169,14 @@ public class PlayerScale : MonoBehaviour
        _scaleButtonImage.sprite = _toGiantIcon;
        AnimateScale(_originalScale, _scaleDownDuration, _positionBeforeGiant);
        _scaleChanged.Invoke(_scaleToNormalSoundEffect);
+   }
+
+   /// <summary>
+   /// Notifies listeners (e.g. the grabbed clipboard) of the rig's current scale relative to its normal scale (1 = normal).
+   /// </summary>
+   private void NotifyRelativeScale()
+   {
+       _updateScale.Invoke(_cameraRigTransform.localScale.x / _originalScale);
    }
 
    /// <summary>
@@ -222,13 +234,24 @@ public class PlayerScale : MonoBehaviour
                float progress = Mathf.InverseLerp(startLogScale, targetLogScale, _animatedLogScale);
 
                _cameraRigTransform.position = Vector3.Lerp(startPosition, returnPosition.Value, progress);
+               NotifyRelativeScale();
            });
 
-           _scaleSequence.OnComplete(() => _cameraRigTransform.position = returnPosition.Value);
+           _scaleSequence.OnComplete(() =>
+           {
+               _cameraRigTransform.position = returnPosition.Value;
+               NotifyRelativeScale();
+           });
        }
        else
        {
-           _scaleSequence.OnUpdate(() => KeepPivotAnchored(pivotWorldPosition, pivotLocalPosition));
+           _scaleSequence.OnUpdate(() =>
+           {
+               KeepPivotAnchored(pivotWorldPosition, pivotLocalPosition);
+               NotifyRelativeScale();
+           });
+
+           _scaleSequence.OnComplete(NotifyRelativeScale);
        }
 
        _scaleSequence.SetLink(gameObject).SetUpdate(UpdateType.Normal, true);
@@ -257,11 +280,6 @@ public class PlayerScale : MonoBehaviour
    /// </summary>
    private Vector3 GetHeadPivotWorldPosition()
    {
-       if (_headTransform == null)
-       {
-           return _cameraRigTransform.position;
-       }
-
        return new Vector3(_headTransform.position.x, _cameraRigTransform.position.y, _headTransform.position.z);
    }
 
