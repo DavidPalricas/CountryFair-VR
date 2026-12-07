@@ -1483,11 +1483,11 @@ MonoBehaviour:
     Path: event:/General/ButtonPressed
   _crowdNoise:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 377214808
+      Data2: 1163688712
+      Data3: -2130074490
+      Data4: -1533081903
+    Path: event:/General/CrowdNoise
   _balloonPopSound:
     Guid:
       Data1: -1789323876
@@ -4491,8 +4491,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.5566037, g: 0.4196209, b: 0.24815738, a: 0.35}
-    - _Color: {r: 0.5566037, g: 0.419658, b: 0.24819449, a: 0.35}
+    - _BaseColor: {r: 0.5566037, g: 0.41953984, b: 0.24807632, a: 0.35}
+    - _Color: {r: 0.5566037, g: 0.41962087, b: 0.24815735, a: 0.35}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
