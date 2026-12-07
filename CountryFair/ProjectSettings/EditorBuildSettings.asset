@@ -17,7 +17,7 @@ EditorBuildSettings:
   - enabled: 0
     path: "Assets/\u30D6\u30EC\u30A4\u30F3\u30ED\u30C3\u30C8/MJTime.unity"
     guid: d910193b827afe14bb423e8a8423d9bb
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/ConfigSession.unity
     guid: 7aa15501b0425ee4d8318d66fbdbbb8d
   m_configObjects:

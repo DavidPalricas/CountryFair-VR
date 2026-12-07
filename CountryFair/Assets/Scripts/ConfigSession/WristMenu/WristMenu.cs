@@ -5,12 +5,11 @@ using UnityEngine.Events;
 /// Wrist-menu root that hosts the <see cref="TentPanel"/> reordering UI. Stays disabled until the
 /// intro dialogue finishes, and toggles the menu panel open/closed on button press.
 /// </summary>
-public class TentMenu : MonoBehaviour
+public class WristMenu : MonoBehaviour
 {
     /// <summary>The menu panel GameObject shown or hidden when the wrist button is pressed.</summary>
     [SerializeField]
     private GameObject _menu = null;
-
 
     /// <summary>Whether the menu panel is currently shown.</summary>
     private bool _menuActive = false;

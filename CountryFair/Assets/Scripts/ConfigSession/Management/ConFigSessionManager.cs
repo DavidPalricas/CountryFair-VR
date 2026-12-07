@@ -86,7 +86,7 @@ public class ConfigSessionManager : MonoBehaviour
 
         SelectionMode[][] _availableSequences = new SelectionMode[][]
         {
-            new SelectionMode[] { SelectionMode.RayGrab, SelectionMode.WristMenu, SelectionMode.GiantMode },
+           new SelectionMode[] { SelectionMode.RayGrab, SelectionMode.WristMenu, SelectionMode.GiantMode },
            new SelectionMode[] {SelectionMode.WristMenu, SelectionMode.GiantMode,  SelectionMode.RayGrab },
            new SelectionMode[] {SelectionMode.GiantMode, SelectionMode.RayGrab, SelectionMode.WristMenu}
         };

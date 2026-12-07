@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 15003, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: Meta Quest
+  m_Name: CountryFair
   m_EditorClassIdentifier: UnityEditor.dll::UnityEditor.Build.Profile.BuildProfile
   m_AssetVersion: 1
   m_BuildTarget: 13
@@ -20,8 +20,20 @@ MonoBehaviour:
     rid: 4881257745636392960
   m_ActivePlatformGuid: 
   m_AdditionalPlatformBuildSettings: []
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/CountryFair.unity
+    m_guid: 99c9720ab356a0642a771bea13969a05
+  - m_enabled: 1
+    m_path: Assets/Scenes/MiniGames/ArcheryGame.unity
+    m_guid: 079de9ac42b86db47909299282147408
+  - m_enabled: 1
+    m_path: Assets/Scenes/MiniGames/FrisbeeGame.unity
+    m_guid: b547565e32871d04581679a2081d7649
+  - m_enabled: 1
+    m_path: "Assets/\u30D6\u30EC\u30A4\u30F3\u30ED\u30C3\u30C8/MJTime.unity"
+    m_guid: d910193b827afe14bb423e8a8423d9bb
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

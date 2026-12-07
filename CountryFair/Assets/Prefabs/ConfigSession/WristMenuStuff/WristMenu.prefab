@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 609547259719142669}
   - component: {fileID: 7295901922328504591}
   m_Layer: 0
-  m_Name: TentsMenu
+  m_Name: WristMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1007,6 +1007,10 @@ PrefabInstance:
       value: 298.14597
       objectReference: {fileID: 0}
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
+      propertyPath: m_Size.z
+      value: 520.5079
+      objectReference: {fileID: 0}
+    - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Center.x
       value: 3.3298876
       objectReference: {fileID: 0}
@@ -1294,16 +1298,20 @@ PrefabInstance:
       value: 293.69135
       objectReference: {fileID: 0}
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
+      propertyPath: m_Size.z
+      value: 520.5079
+      objectReference: {fileID: 0}
+    - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Center.x
-      value: 0.6446801
+      value: 0.64467424
       objectReference: {fileID: 0}
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Center.y
-      value: 0.0000005583968
+      value: 0.000000751067
       objectReference: {fileID: 0}
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Center.z
-      value: 0.0000015604859
+      value: -24.707708
       objectReference: {fileID: 0}
     - target: {fileID: 1589122911957050386, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Pivot.x
@@ -2000,6 +2008,10 @@ PrefabInstance:
       value: 295.53375
       objectReference: {fileID: 0}
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
+      propertyPath: m_Size.z
+      value: 520.5079
+      objectReference: {fileID: 0}
+    - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Center.x
       value: 1.2234721
       objectReference: {fileID: 0}
@@ -2293,6 +2305,10 @@ PrefabInstance:
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Size.x
       value: 295.03384
+      objectReference: {fileID: 0}
+    - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
+      propertyPath: m_Size.z
+      value: 520.5079
       objectReference: {fileID: 0}
     - target: {fileID: 229354859357865816, guid: 2fc8095224e63154cb7f5403e069f51e, type: 3}
       propertyPath: m_Center.x
