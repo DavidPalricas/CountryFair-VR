@@ -1,3 +1,4 @@
+using Oculus.Interaction.Surfaces;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -119,11 +120,63 @@ public class SessionParamsMenu : MonoBehaviour
         _difficultyDropdown.AddOptions(DifficultyChangeOptions);
         _difficultyDropdown.SetValueWithoutNotify((int)DifficultyChange);
 
+        SetUpRayArea();
+
         // Subscribed for the whole lifetime (not OnEnable) so a panel hidden while its tent is grabbed still follows changes.
         AffectedArmChanged += RefreshAffectedArm;
 
         // The parameters only hold their default values from here on: if the tent read them before this Awake, resend them.
         _onParamsChanged.Invoke();
+    }
+
+    /// <summary>Name of the tent's ray interaction (child of this panel) whose surface is resized with the difficulty list.</summary>
+    private const string RayInteractionName = "ISDK_RayCanvasInteraction";
+
+    /// <summary>Extra height, below the panel, that the ray surface covers while the difficulty list is open.</summary>
+    private const float ListExtraHeight = 160f;
+
+    /// <summary>Rect of the ray interaction; its surface follows it.</summary>
+    private RectTransform _rayRect;
+
+    /// <summary>Clipper that bounds the ray surface.</summary>
+    private BoundsClipper _rayClipper;
+
+    /// <summary>
+    /// Makes the ray surface cover only the visible panel, and grow downwards just while the difficulty list is open.
+    /// Otherwise the invisible strip below the panel would take the pinches meant for what is behind it.
+    /// </summary>
+    private void SetUpRayArea()
+    {
+        Transform ray = transform.Find(RayInteractionName);
+
+        _rayRect = ray != null ? ray as RectTransform : null;
+        _rayClipper = ray != null ? ray.GetComponentInChildren<BoundsClipper>(true) : null;
+
+        if (!Utils.RequireAssigned(_rayRect, RayInteractionName, this) ||
+            !Utils.RequireAssigned(_rayClipper, nameof(BoundsClipper), this))
+        {
+            return;
+        }
+
+        if (_difficultyDropdown is SessionParamDropdown dropdown)
+        {
+            dropdown.ExpandedChanged += ResizeRayArea;
+        }
+
+        ResizeRayArea(false);
+    }
+
+    /// <summary>Sets the ray surface to the panel, plus <see cref="ListExtraHeight"/> below it when the list is open.</summary>
+    private void ResizeRayArea(bool listOpen)
+    {
+        float extra = listOpen ? ListExtraHeight : 0f;
+        float panelHeight = ((RectTransform)transform).rect.height;
+
+        _rayRect.sizeDelta = new Vector2(0f, extra);
+        _rayRect.anchoredPosition = new Vector2(0f, -extra / 2f);
+
+        _rayClipper.Position = Vector3.zero;
+        _rayClipper.Size = new Vector3(_rayClipper.Size.x, panelHeight + extra, _rayClipper.Size.z);
     }
 
     /// <summary>

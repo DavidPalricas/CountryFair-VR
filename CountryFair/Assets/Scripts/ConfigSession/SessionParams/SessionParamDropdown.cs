@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -22,6 +23,9 @@ public class SessionParamDropdown : TMP_Dropdown
     /// </summary>
     [SerializeField]
     private UnityEvent<bool> _isFirstOptionSelected;
+
+    /// <summary>Raised with <c>true</c> when the option list opens and with <c>false</c> when it closes.</summary>
+    public event Action<bool> ExpandedChanged;
 
     /// <summary>The list created by the last <see cref="TMP_Dropdown.Show"/>.</summary>
     private GameObject _list;
@@ -59,6 +63,14 @@ public class SessionParamDropdown : TMP_Dropdown
         base.OnPointerClick(eventData);
     }
 
+    /// <summary>Destroys the closed list (<see cref="TMP_Dropdown.Hide"/> is not virtual, this is its hook) and reports it.</summary>
+    protected override void DestroyDropdownList(GameObject dropdownList)
+    {
+        base.DestroyDropdownList(dropdownList);
+
+        ExpandedChanged?.Invoke(false);
+    }
+
     /// <summary>Emits whether the selected option is the first one.</summary>
     private void NotifyFirstOptionSelected(int optionIndex)
     {
@@ -81,6 +93,8 @@ public class SessionParamDropdown : TMP_Dropdown
             HideSelectedItem();
             KeepBelowButton();
         }
+
+        ExpandedChanged?.Invoke(true);
 
         return base.CreateBlocker(rootCanvas);
     }
