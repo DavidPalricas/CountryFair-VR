@@ -168,8 +168,6 @@ public class ConfigTent : OrderableTentElement
     /// <summary>Shows or hides the text, ribbon, number badge and session parameters panel together.</summary>
     private void SetTentUIVisible(bool isVisible)
     {
-        _tentDisplay.SetTextVisible(isVisible);
-
         _ribbon.SetActive(isVisible);
         _tentNumber.gameObject.SetActive(isVisible);
         _sessionParams.SetActive(isVisible);

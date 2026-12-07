@@ -13,11 +13,11 @@ public class ConfigSessionManager : MonoBehaviour
     [SerializeField]
     private StrokeSurvivorProfile _rayGrabSurvivor;
 
-    /// <summary>Survivor configured with the <see cref="SelectionMode.TentMenu"/> selection mode.</summary>
+    /// <summary>Survivor configured with the <see cref="SelectionMode.WristMenu"/> selection mode.</summary>
     [SerializeField]
     private StrokeSurvivorProfile _tentMenuSurvivor;
 
-    /// <summary>Survivor configured with the <see cref="SelectionMode.GiantButton"/> selection mode.</summary>
+    /// <summary>Survivor configured with the <see cref="SelectionMode.GiantMode"/> selection mode.</summary>
     [SerializeField]
     private StrokeSurvivorProfile _giantButtonSurvivor;
 
@@ -71,8 +71,8 @@ public class ConfigSessionManager : MonoBehaviour
     private enum SelectionMode
     {
         RayGrab,
-        TentMenu,
-        GiantButton
+        WristMenu,
+        GiantMode
     }
 
     private void Awake()
@@ -86,9 +86,9 @@ public class ConfigSessionManager : MonoBehaviour
 
         SelectionMode[][] _availableSequences = new SelectionMode[][]
         {
-            new SelectionMode[] { SelectionMode.RayGrab, SelectionMode.TentMenu, SelectionMode.GiantButton },
-           new SelectionMode[] {SelectionMode.TentMenu, SelectionMode.GiantButton,  SelectionMode.RayGrab },
-          new SelectionMode[] {SelectionMode.GiantButton, SelectionMode.RayGrab, SelectionMode.TentMenu}
+            new SelectionMode[] { SelectionMode.RayGrab, SelectionMode.WristMenu, SelectionMode.GiantMode },
+           new SelectionMode[] {SelectionMode.WristMenu, SelectionMode.GiantMode,  SelectionMode.RayGrab },
+           new SelectionMode[] {SelectionMode.GiantMode, SelectionMode.RayGrab, SelectionMode.WristMenu}
         };
 
         _currentSequence = _availableSequences[Utils.RandomValueInRange(0, _availableSequences.Length)].ToList();
@@ -195,11 +195,11 @@ public class ConfigSessionManager : MonoBehaviour
                 rayInteractableActive = true;
                 break;
 
-            case SelectionMode.TentMenu:
+            case SelectionMode.WristMenu:
                 tentMenuActive = true;
                 break;
 
-            case SelectionMode.GiantButton:
+            case SelectionMode.GiantMode:
                 giantButtonActive = true;
                 handGrabActive = true;
                 break;
@@ -251,10 +251,10 @@ public class ConfigSessionManager : MonoBehaviour
             case SelectionMode.RayGrab:
                 return _rayGrabSurvivor;
 
-            case SelectionMode.TentMenu:
+            case SelectionMode.WristMenu:
                 return _tentMenuSurvivor;
 
-            case SelectionMode.GiantButton:
+            case SelectionMode.GiantMode:
                 return _giantButtonSurvivor;
 
             default:
